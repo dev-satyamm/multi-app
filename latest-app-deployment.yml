@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: art-app
+  labels:
+    app: art-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: art-app
+  template:
+    metadata:
+      labels:
+        app: art-app
+    spec:
+      containers:
+      - name: art-app
+        image: satyamkumarsaya/my-nginx-app:latest
+        ports:
+        - containerPort: 80
+
